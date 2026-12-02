@@ -5,6 +5,10 @@ All notable changes to timer-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.1 — 2026-12-02
+
+- `tmrclock.wall_now` and `tmrclock.clock_offset` read the wall clock with `time.now_ms()`; the private `unix_ms_of`, which took the seconds and the nanoseconds of a `Zoned`, is gone. No signature changed. This release requires novo 0.26.10 or later.
+
 ## 0.1.0 — 2026-10-10
 
 The **implementation**.  Every body the 0.0.2 interface published is

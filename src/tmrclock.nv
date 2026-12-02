@@ -84,12 +84,6 @@ pub fn mono_now() -> TmrMonoTime [time]
     // never steps.
     TmrMonoTime { ms: time.ticks() }
 
-// The wall reading as the integer millisecond count `TmrWallTime`
-// carries, which is the unit a timestamp arrives in from everywhere
-// else.
-fn unix_ms_of(z: Zoned) -> Int
-    z.unix_secs() * 1000 + z.nanos() / 1000000
-
 // Read the wall clock.
 //
 // The other `[time]` function.  For an alarm that genuinely means a
@@ -102,7 +96,7 @@ fn unix_ms_of(z: Zoned) -> Int
 //     tmrclock.wall_now()
 // ```
 pub fn wall_now() -> TmrWallTime [time]
-    TmrWallTime { unix_ms: unix_ms_of(Zoned.now(Tz.utc())) }
+    TmrWallTime { unix_ms: time.now_ms() }
 
 // Both clocks, read together.
 //
@@ -120,7 +114,7 @@ pub fn clock_offset() -> TmrClockOffset [time]
     // The two reads are adjacent, so the pair is as close to one moment
     // as two calls can be.
     let mono = TmrMonoTime { ms: time.ticks() }
-    let wall = TmrWallTime { unix_ms: unix_ms_of(Zoned.now(Tz.utc())) }
+    let wall = TmrWallTime { unix_ms: time.now_ms() }
     TmrClockOffset { mono: mono, wall: wall }
 
 // ── Arithmetic, with no clock in it ────────────────────────────────
